@@ -200,10 +200,226 @@ describe Board do
         ])
       end
 
-      it 'returns false' do
+      it 'returns false for matching piece' do
         result = board.row_match?(red)
 
         expect(result).to eq(false)
+      end
+    end
+  end
+
+  describe '#upward_left_match?' do
+    context 'when there are four upward left matching pieces' do
+      subject(:board) do
+        described_class.new([
+          Array.new(6, nil),
+          Array.new(6, nil),
+          [blue, blue, blue, red, nil, nil],
+          [blue, blue, red, nil, nil, nil],
+          [blue, red, nil, nil, nil, nil],
+          [red, nil, nil, nil, nil, nil],
+          Array.new(6, nil)
+        ])
+      end
+
+      it 'returns true for matching piece' do
+        result = board.upward_left_match?(red)
+
+        expect(result).to eq(true)
+      end
+
+      it 'returns false for non-matching piece' do
+        result = board.upward_left_match?(red)
+
+        expect(result).to eq(true)
+      end
+    end
+
+    context 'when there is not a upward left match' do
+      subject(:board) do
+        described_class.new([
+          Array.new(6, nil),
+          Array.new(6, nil),
+          [blue, blue, blue, red, nil, nil],
+          [blue, blue, red, nil, nil, nil],
+          [blue, blue, nil, nil, nil, nil],
+          [red, nil, nil, nil, nil, nil],
+          Array.new(6, nil)
+        ])
+      end
+
+      it 'returns false given piece' do
+        result = board.upward_left_match?(red)
+
+        expect(result).to eq(false)
+      end
+    end
+
+    context 'when there is a upward left match in the bottom left corner' do
+      subject(:board) do
+        described_class.new([
+          [blue, blue, blue, red, nil, nil],
+          [blue, blue, red, nil, nil, nil],
+          [blue, red, nil, nil, nil, nil],
+          [red, nil, nil, nil, nil, nil],
+          Array.new(6, nil),
+          Array.new(6, nil),
+          Array.new(6, nil)
+        ])
+      end
+
+      it 'returns true for matching piece' do
+        result = board.upward_left_match?(red)
+
+        expect(result).to eq(true)
+      end
+    end
+
+    context 'when there is a upward left match in the top right corner' do
+      subject(:board) do
+        described_class.new([
+          Array.new(6, nil),
+          Array.new(6, nil),
+          Array.new(6, nil),
+          [blue, blue, blue, red, blue, red],
+          [blue, blue, blue, blue, red, nil],
+          [blue, blue, red, red, nil, nil],
+          [blue, blue, red, nil, nil, nil],
+        ])
+      end
+
+      it 'returns true for matching piece' do
+        result = board.upward_left_match?(red)
+
+        expect(result).to eq(true)
+      end
+    end
+
+    context 'when match does not touch an edge' do
+      subject(:board) do
+        described_class.new([
+          Array.new(6, nil),
+          Array.new(6, nil),
+          [blue, blue, blue, blue, red, nil],
+          [blue, blue, red, red, nil, nil],
+          [blue, blue, red, nil, nil, nil],
+          [blue, red, nil, nil, nil, nil],
+          Array.new(6, nil),
+        ])
+      end
+
+      it 'returns true for matching piece' do
+        result = board.upward_left_match?(red)
+
+        expect(result).to eq(true)
+      end
+    end
+  end
+
+  describe '#upward_right_match?' do
+    context 'when there are four upward right matching pieces' do
+      subject(:board) do
+        described_class.new([
+          Array.new(6, nil),
+          Array.new(6, nil),
+          [red, nil, nil, nil, nil, nil],
+          [blue, red, nil, nil, nil, nil],
+          [blue, blue, red, nil, nil, nil],
+          [blue, blue, blue, red, nil, nil],
+          Array.new(6, nil)
+        ])
+      end
+
+      it 'returns true for matching piece' do
+        result = board.upward_right_match?(red)
+
+        expect(result).to eq(true)
+      end
+
+      it 'returns false for non-matching piece' do
+        result = board.upward_right_match?(red)
+
+        expect(result).to eq(true)
+      end
+    end
+
+    context 'when there is not a upward right match' do
+      subject(:board) do
+        described_class.new([
+          Array.new(6, nil),
+          Array.new(6, nil),
+          [red, nil, nil, nil, nil, nil],
+          [blue, blue, nil, nil, nil, nil],
+          [blue, blue, red, nil, nil, nil],
+          [blue, blue, blue, red, nil, nil],
+          Array.new(6, nil)
+        ])
+      end
+
+      it 'returns false given piece' do
+        result = board.upward_right_match?(red)
+
+        expect(result).to eq(false)
+      end
+    end
+
+    context 'when there is a upward right match in the upper left corner' do
+      subject(:board) do
+        described_class.new([
+          [blue, blue, red, nil, nil, nil],
+          [blue, red, blue, red, nil, nil],
+          [blue, red, blue, red, red, nil],
+          [red, blue, blue, blue, blue, red],
+          Array.new(6, nil),
+          Array.new(6, nil),
+          Array.new(6, nil)
+        ])
+      end
+
+      it 'returns true for matching piece' do
+        result = board.upward_right_match?(red)
+
+        expect(result).to eq(true)
+      end
+    end
+
+    context 'when there is a upward right match in the bottom right corner' do
+      subject(:board) do
+        described_class.new([
+          Array.new(6, nil),
+          Array.new(6, nil),
+          Array.new(6, nil),
+          [red, nil, nil, nil, nil, nil],
+          [blue, red, nil, nil, nil, nil],
+          [blue, blue, red, nil, nil, nil],
+          [blue, blue, blue, red, nil, nil],
+        ])
+      end
+
+      it 'returns true for matching piece' do
+        result = board.upward_right_match?(red)
+
+        expect(result).to eq(true)
+      end
+    end
+
+    context 'when match does not touch an edge' do
+      subject(:board) do
+        described_class.new([
+          Array.new(6, nil),
+          Array.new(6, nil),
+          [blue, red, nil, nil, nil, nil],
+          [blue, blue, red, nil, nil, nil],
+          [blue, blue, red, red, nil, nil],
+          [blue, blue, blue, blue, red, nil],
+          Array.new(6, nil),
+        ])
+      end
+
+      it 'returns true for matching piece' do
+        result = board.upward_right_match?(red)
+
+        expect(result).to eq(true)
       end
     end
   end

@@ -1,7 +1,9 @@
 # frozen_string_literal: true
 
 class GamePiece
-  def initialize(value = 'RED', symbol = '✹')
+  attr_reader :value, :symbol
+
+  def initialize(value = 'RED', symbol = '▀')
     @value = value
     @symbol = symbol
   end
